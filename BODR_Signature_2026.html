@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BODR – Email Signature Generator</title>
+
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background:#f6f7fb;
+    margin:24px;
+    color:#222;
+  }
+
+  .container {
+    max-width:860px;
+    margin:0 auto;
+  }
+
+  h1 {
+    font-size:22px;
+    margin-bottom:12px;
+  }
+
+  .panel {
+    background:#fff;
+    padding:18px;
+    border-radius:14px;
+    box-shadow:0 12px 28px rgba(20,20,40,.08);
+  }
+
+  .row {
+    display:flex;
+    gap:12px;
+    align-items:center;
+    margin-bottom:12px;
+    flex-wrap:wrap;
+  }
+
+  label {
+    min-width:160px;
+    font-size:13px;
+    color:#444;
+  }
+
+  input {
+    padding:8px 12px;
+    border:1px solid #e2e6ef;
+    border-radius:8px;
+    font-size:14px;
+    min-width:260px;
+  }
+
+  .actions {
+    display:flex;
+    gap:10px;
+    margin-top:10px;
+  }
+
+  button {
+    padding:10px 18px;
+    border-radius:10px;
+    border:0;
+    font-weight:600;
+    cursor:pointer;
+    background:#C09618;
+    color:#fff;
+  }
+
+  button.secondary {
+    background:#f3f4f6;
+    color:#111;
+    border:1px solid #e6e9f2;
+  }
+
+  /* Preview (visual only) */
+  .preview-wrap {
+    margin-top:18px;
+  }
+
+  .signature-preview {
+    background:#fff;
+    padding:18px;
+    border-radius:16px;
+    display:inline-block;
+    max-width:760px;
+  }
+
+  .sig-name {
+    font-size:20px;
+    font-weight:700;
+  }
+
+  .sig-title {
+    font-size:15px;
+    color:#666;
+    margin:4px 0 12px;
+  }
+
+  .sig-icons {
+    display:flex;
+    gap:12px;
+    margin-bottom:14px;
+  }
+
+  .sig-icons img {
+    width:26px;
+    height:26px;
+    display:block;
+  }
+
+  .sig-footer img {
+    max-width:100%;
+    border-radius:14px;
+    display:block;
+  }
+
+  .note {
+    font-size:13px;
+    color:#555;
+    margin-top:14px;
+    line-height:1.6;
+  }
+</style>
+</head>
+
+<body>
+<div class="container">
+  <h1>BODR – Email Signature</h1>
+
+  <div class="panel">
+
+    <div class="row">
+      <label>Name</label>
+      <input id="nameInput" type="text" value="Elaine Wallace">
+    </div>
+
+    <div class="row">
+      <label>Job Title</label>
+      <input id="titleInput" type="text" value="Commissioner">
+    </div>
+
+    <div class="actions">
+      <button onclick="updateSignature()">Update Preview</button>
+      <button class="secondary" onclick="copySignature()">Copy Signature</button>
+    </div>
+
+    <div class="preview-wrap">
+      <p class="note">Preview (visual only):</p>
+
+      <div class="signature-preview">
+        <div class="sig-name" id="previewName"></div>
+        <div class="sig-title" id="previewTitle"></div>
+        <div class="sig-icons" id="previewIcons"></div>
+        <div class="sig-footer" id="previewFooter"></div>
+      </div>
+    </div>
+
+    <!-- Hidden but copyable -->
+    <div id="emailSignature"
+         style="position:absolute; left:-9999px; top:0;"></div>
+
+  </div>
+
+  <p class="note">
+    <strong>How to use:</strong><br>
+    Open this file in a browser → edit name & title → click <strong>Copy Signature</strong> → paste into Gmail / Apple Mail / Outlook signature settings.
+  </p>
+</div>
+
+<script>
+function updateSignature() {
+  const name = document.getElementById('nameInput').value || 'Your Name';
+  const title = document.getElementById('titleInput').value || 'Your Title';
+
+  const icons = {
+    fb: "https://images.squarespace-cdn.com/content/55ba276be4b022c1b2e92dca/f93902a4-d0e3-4ae6-98de-b5aaf57a1b5a/Facebook-Icon.jpg",
+    ig: "https://images.squarespace-cdn.com/content/55ba276be4b022c1b2e92dca/7237dfd6-3aaf-4135-898a-c9143d36fac3/Instagram-Icon.jpg",
+    li: "https://images.squarespace-cdn.com/content/55ba276be4b022c1b2e92dca/b1d8602a-f3ee-470f-9094-e2c4526c44fa/LinkedIn-Icon.png",
+    wa: "https://images.squarespace-cdn.com/content/55ba276be4b022c1b2e92dca/215bf5cb-1d7d-4ce1-a7a5-7f0be0cef46f/WhatsApp-Icon.png"
+  };
+
+  const links = {
+    fb: "https://facebook.com/bunakenoasis",
+    ig: "https://instagram.com/bunakenoasis",
+    li: "https://linkedin.com/company/bunakenoasis",
+    wa: "https://wa.me/628114310399"
+  };
+
+  const footerImg = "https://images.squarespace-cdn.com/content/v1/55ba276be4b022c1b2e92dca/e27d74c4-7c10-43a2-bd50-76cdb0830c23/Bunaken-Oasis-Email-Footer.jpg";
+  const footerLink = "https://bunakenoasis.com";
+
+  /* Preview */
+  document.getElementById('previewName').textContent = name;
+  document.getElementById('previewTitle').textContent = title;
+
+  document.getElementById('previewIcons').innerHTML = `
+    <a href="${links.fb}"><img src="${icons.fb}"></a>
+    <a href="${links.ig}"><img src="${icons.ig}"></a>
+    <a href="${links.li}"><img src="${icons.li}"></a>
+    <a href="${links.wa}"><img src="${icons.wa}"></a>
+  `;
+
+  document.getElementById('previewFooter').innerHTML = `
+    <a href="${footerLink}">
+      <img src="${footerImg}">
+    </a>
+  `;
+
+  /* Email-safe signature */
+  document.getElementById('emailSignature').innerHTML = `
+<table cellpadding="0" cellspacing="0" border="0" style="font-family:Arial,sans-serif;color:#111;">
+<tr><td style="font-size:16px;font-weight:700;padding-bottom:4px;">${name}</td></tr>
+<tr><td style="font-size:14px;color:#666;padding-bottom:12px;">${title}</td></tr>
+<tr><td style="padding-bottom:14px;">
+<table cellpadding="0" cellspacing="0" border="0"><tr>
+<td style="padding-right:12px;"><a href="${links.fb}"><img src="${icons.fb}" width="24" height="24" style="display:block;border:0;"></a></td>
+<td style="padding-right:12px;"><a href="${links.ig}"><img src="${icons.ig}" width="24" height="24" style="display:block;border:0;"></a></td>
+<td style="padding-right:12px;"><a href="${links.li}"><img src="${icons.li}" width="24" height="24" style="display:block;border:0;"></a></td>
+<td><a href="${links.wa}"><img src="${icons.wa}" width="24" height="24" style="display:block;border:0;"></a></td>
+</tr></table>
+</td></tr>
+<tr><td>
+<a href="${footerLink}">
+<img src="${footerImg}" width="520" style="max-width:520px;display:block;border:0;">
+</a>
+</td></tr>
+</table>`;
+}
+
+function copySignature() {
+  const el = document.getElementById('emailSignature');
+  const range = document.createRange();
+  range.selectNodeContents(el);
+
+  const sel = window.getSelection();
+  sel.removeAllRanges();
+  sel.addRange(range);
+
+  try {
+    document.execCommand('copy');
+    alert('Signature copied successfully.');
+  } catch (e) {
+    alert('Copy failed. Please select manually.');
+  }
+
+  sel.removeAllRanges();
+}
+
+/* Auto load */
+updateSignature();
+</script>
+</body>
+</html>
